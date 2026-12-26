@@ -97,6 +97,12 @@ export class AuthService {
     await this.authRepository.updateRefreshToken(userId, null);
   }
 
+  private requireSecret(key: string): string {
+    const secret = this.configService.get<string>(key);
+    if (!secret) throw new Error(`${key} is not set`);
+    return secret;
+  }
+
   private async generateTokens(userId: string, email: string, role: string) {
     const jwtPayload = {
       sub: userId,
@@ -104,11 +110,8 @@ export class AuthService {
       role,
     };
 
-    const accessTokenSecret =
-      this.configService.get<string>('JWT_SECRET') || 'default_secret';
-    const refreshTokenSecret =
-      this.configService.get<string>('JWT_REFRESH_SECRET') ||
-      'default_refresh_secret';
+    const accessTokenSecret = this.requireSecret('JWT_SECRET');
+    const refreshTokenSecret = this.requireSecret('JWT_REFRESH_SECRET');
 
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(jwtPayload, {
