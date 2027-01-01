@@ -22,8 +22,9 @@ services:
       - "3000:3000"
     environment:
       DATABASE_URL: "postgresql://postgres:DemoPassword123!@postgres:5432/hrms_db?schema=public"
-      JWT_SECRET: "hackathon_super_secret_key_123!"
-      JWT_REFRESH_SECRET: "hackathon_refresh_super_secret_key_123!"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file next to this compose file}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET in a .env file next to this compose file}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
       PORT: 3000
     depends_on:
       - postgres

@@ -99,8 +99,8 @@ Calculates payslips with precise proration:
    Create a `.env` file in the `backend/` directory:
    ```env
    DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/hrms_db?schema=public"
-   JWT_SECRET="hackathon_super_secret_key_123!"
-   JWT_REFRESH_SECRET="hackathon_refresh_super_secret_key_123!"
+   JWT_SECRET="<run: openssl rand -hex 32>"
+   JWT_REFRESH_SECRET="<run: openssl rand -hex 32>"
    PORT=3000
    ```
 

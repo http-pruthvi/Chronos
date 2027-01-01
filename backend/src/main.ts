@@ -16,7 +16,8 @@ async function bootstrap() {
 
   // CORS Configuration
   app.enableCors({
-    origin: '*', // In production, we'd limit this to frontend domain
+    // Comma-separated list of allowed frontend origins
+    origin: (process.env.CORS_ORIGIN ?? 'http://localhost:5173').split(','),
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
